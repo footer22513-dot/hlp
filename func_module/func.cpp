@@ -1,7 +1,8 @@
 #include "func.h"
-#include "models/worker/worker.h"
-#include "product.h"
-#include "supplier.h"
+#include "../models/product/product.h"
+#include "../models/supplier/supplier.h"
+#include "../models/user/user.h"
+#include "../models/worker/worker.h"
 #include <iostream>
 #include <vector>
 using namespace std;

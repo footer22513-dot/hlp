@@ -1,13 +1,25 @@
 #include "auth.h"
-
+#include <fstream>
+#include <iostream>
 using namespace std;
 
 namespace GNA {
 
-AuthSystem::AuthSystem() {
-  accounts.push_back({"admin", "admin1234", "worker"});
-  accounts.push_back({"ivanov", "pass1234", "supplier"});
-  accounts.push_back({"navapavel", "qwerty123", "worker"});
+AuthSystem::AuthSystem(const string &filename) { load_from_file(filename); }
+
+void AuthSystem::load_from_file(const string &filename) {
+  ifstream file(filename);
+  if (!file.is_open()) {
+    cout << "[!] Файл аккаунтов \"" << filename << "\" не найден." << endl;
+    return;
+  }
+
+  string login, password, role;
+  while (file >> login >> password >> role) {
+    accounts.push_back({login, password, role});
+  }
+
+  cout << "[OK] Загружено аккаунтов: " << accounts.size() << endl;
 }
 
 bool AuthSystem::login(const string &log, const string &pass,
