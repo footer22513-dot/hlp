@@ -1,5 +1,7 @@
 #!/bin/bash
-find . -name "*.cpp" | xargs g++ -std=c++17 -o app
-echo "Скомпилировано: app"
-echo "Today is $(date). Запускаю app..."
-./app
+
+g++ ./menu/CMenu.cpp ./menu/CMenuItem.cpp ./func_module/func.cpp ./models/employee/employee.cpp ./models/user/user.cpp ./models/product/product.cpp ./models/supplier/supplier.cpp main.cpp -o program
+
+echo "Скомпилировано: program"
+echo "Today is $(date). Запускаю program..."
+./program

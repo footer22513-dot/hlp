@@ -1,12 +1,18 @@
 #pragma once
 
-namespace GNA {
+#include <string>
+using namespace std;
 
-int menu_show_all_workers();
-int menu_show_all_suppliers();
-int menu_add_worker();
-int menu_add_supplier();
-int menu_show_product();
-int menu_polymorphism_demo();
+namespace GNA {
+int f1();
+int f2();
+int f3();
+
+int math();
+int Greetings();
+int drawSmiley();
+
+int create_employee(string name, string l_name, int age, string login,
+                  string password, string role);
 
 } // namespace GNA
